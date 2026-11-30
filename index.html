@@ -16,7 +16,8 @@
 :root{
   --bg:#14161f;--bg2:#1b1d2b;--panel:#24273a;--panel2:#262a3d;--line:#3a3e58;--edge:#0c0d14;
   --ink:#f3eadc;--muted:#b4b0cf;--acc:#ffcf6b;--acc-ink:#3a2a10;--acc-sh:#a07a2a;
-  --grass:#74ad58;--grass-d:#4f8a3e;--brick:#c9584b;--sky:#a8e4ff;--rare:#c59bff;
+  --grass:#74ad58;--sky:#a8e4ff;
+  --glass:rgba(22,24,38,.9);--glass-line:rgba(255,255,255,.16);
   --px:'Pixelify Sans',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
   color-scheme:dark;
 }
@@ -25,160 +26,160 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-img,svg,canvas{display:block}
+svg,canvas{display:block}
 .px{image-rendering:pixelated;shape-rendering:crispEdges}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--px);font-weight:600;line-height:1.12;margin:0;letter-spacing:.2px;text-wrap:balance}
-h1{font-size:clamp(40px,6.6vw,76px)}
-h2{font-size:clamp(30px,4.4vw,48px)}
-h3{font-size:clamp(21px,2.3vw,26px)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--px);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:clamp(22px,2.2vw,27px)}
 p{margin:0}
-.eyebrow{font-family:var(--px);font-size:15px;color:var(--acc);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
-.lead{font-size:clamp(18px,1.9vw,21px);color:var(--muted);max-width:640px}
-.lead b{color:var(--ink);font-weight:700}
+.eyebrow{font-family:var(--px);font-size:14px;color:var(--acc);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:620px}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--px);font-size:19px;text-decoration:none;color:var(--acc-ink);background:var(--acc);border:2px solid #11131d;padding:13px 22px;box-shadow:0 5px 0 var(--acc-sh);transition:transform .08s}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--px);font-size:19px;text-decoration:none;color:var(--acc-ink);background:var(--acc);border:2px solid #11131d;padding:12px 22px;box-shadow:0 5px 0 var(--acc-sh);transition:transform .08s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--acc-sh)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--acc-sh)}
-.btn.small{font-size:16px;padding:8px 14px;box-shadow:0 4px 0 var(--acc-sh)}
-.link{font-family:var(--px);font-size:18px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.btn.small{font-size:16px;padding:7px 14px;box-shadow:0 4px 0 var(--acc-sh)}
+.link{font-family:var(--px);font-size:18px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
 .link:hover{text-decoration-color:var(--acc)}
-a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(20,22,31,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid rgba(255,255,255,.06)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:22px;text-decoration:none}
-.logo svg{width:28px;height:28px}
+/* the app's own panel look: dark glass, thin light edge, hard shadow */
+.glass{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid var(--glass-line);box-shadow:0 6px 0 rgba(12,13,20,.55)}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(20,22,31,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:21px;text-decoration:none}
+.logo svg{width:26px;height:26px}
 .nav .links{display:flex;align-items:center;gap:22px}
 .nav .links a.plain{font-family:var(--px);font-size:16px;color:var(--muted);text-decoration:none}
 .nav .links a.plain:hover{color:var(--ink)}
 @media (max-width:640px){.nav .links a.plain{display:none}}
 
-/* hero */
-.hero{position:relative;padding:clamp(44px,8vw,96px) 0 clamp(56px,8vw,96px);background:
-  radial-gradient(1200px 500px at 50% -10%,rgba(120,110,200,.22),transparent 70%),
-  linear-gradient(180deg,#191b2e 0%,var(--bg) 100%)}
-.stars{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:
-  radial-gradient(circle,#fff 1px,transparent 1.5px),radial-gradient(circle,#ffe6a8 1px,transparent 1.5px),radial-gradient(circle,#cfd8ff 1px,transparent 1.5px);
-  background-size:180px 140px,260px 210px,330px 260px;background-position:20px 30px,90px 120px,200px 60px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 60%);mask-image:linear-gradient(180deg,#000 0%,transparent 60%)}
-.hero-copy{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;margin-bottom:clamp(36px,5vw,56px)}
-.hero-copy .lead{margin:0 auto}
-@media (max-width:640px){.hero-copy h1 br{display:none}}
-.ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.note{font-size:15px;color:var(--muted)}
+/* full-bleed garden sections: the real house runs behind the content */
+.scene{position:relative;background:var(--grass);overflow:hidden}
+.scene>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;display:block}
+.scene .in{position:relative;z-index:1}
 
-/* house frames (the real app, in showcase mode) */
-.frame{position:relative;background:var(--grass);border:3px solid var(--edge);box-shadow:0 8px 0 var(--edge);overflow:hidden;aspect-ratio:4/3}
-.frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);pointer-events:none}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;display:block}
-.frame.hero-f{aspect-ratio:2/1}
-@media (max-width:700px){.frame.hero-f{aspect-ratio:1/1}.frame.tall{aspect-ratio:4/5}}
-.badge{position:absolute;left:14px;top:14px;z-index:1;display:flex;align-items:baseline;gap:10px;font-family:var(--px);background:rgba(20,22,31,.84);border:2px solid rgba(255,255,255,.18);box-shadow:0 4px 0 rgba(12,13,20,.6);padding:8px 14px}
-.badge b{font-weight:600;font-size:20px;color:var(--acc)}
-.badge span{font-size:15px;color:var(--ink)}
-.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
-.tick{font-family:var(--px);font-size:14px;color:var(--muted);text-align:center}
-.tick i{display:block;height:10px;background:var(--line);margin-bottom:8px;transition:background .3s}
+.hero{min-height:max(640px,calc(100svh - 60px))}
+.hero .in{min-height:inherit;display:grid;grid-template-columns:minmax(0,540px) 1fr;grid-template-rows:1fr auto;column-gap:32px;padding-top:clamp(28px,5vh,64px);padding-bottom:28px}
+.hero-panel{grid-column:1;grid-row:1/span 2;align-self:center;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:18px}
+.hero-panel h1{font-size:clamp(36px,4.3vw,60px)}
+.hero-panel .lead{font-size:clamp(17px,1.5vw,19px)}
+.ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:4px}
+.note{font-size:15px;color:var(--muted)}
+.stage{grid-column:2;grid-row:2;justify-self:center;width:min(520px,100%);padding:12px 16px 14px;font-family:var(--px)}
+.stage .top{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.stage b{font-weight:600;font-size:20px;color:var(--acc)}
+.stage span{font-size:15px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tick{font-size:12px;color:var(--muted);text-align:center}
+.tick i{display:block;height:8px;background:#3a3e58;margin-bottom:6px;transition:background .3s}
 .tick.on i{background:var(--acc)}
 .tick.now{color:var(--ink)}
-.cap{font-size:15px;color:var(--muted);margin-top:16px;min-height:24px;transition:opacity .3s}
-.cap::before{content:"▸ ";color:var(--acc)}
+.spacer{display:none}
+@media (max-width:900px){
+  .hero{min-height:0}
+  .hero .in{grid-template-columns:1fr;grid-template-rows:auto minmax(min(92vw,460px),auto) auto;padding-top:20px;padding-bottom:20px}
+  .hero-panel{grid-row:1;align-self:start}
+  .spacer{display:block;grid-row:2}
+  .stage{grid-column:1;grid-row:3;width:100%}
+}
 
 /* game loop band */
-.loop{background:var(--bg2);border-top:2px solid rgba(255,255,255,.05);border-bottom:2px solid rgba(255,255,255,.05);padding:clamp(40px,6vw,64px) 0}
-.loop h2{text-align:center;font-size:clamp(24px,3.2vw,34px);margin-bottom:clamp(26px,4vw,40px)}
-.loop ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:l}
-.loop li{position:relative;background:var(--panel2);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
-.loop li svg{width:40px;height:40px;margin-bottom:4px}
+.loop{background:var(--bg2);border-bottom:2px solid rgba(255,255,255,.05);padding:clamp(40px,5vw,60px) 0}
+.loop h2{text-align:center;font-size:clamp(24px,3vw,34px);margin-bottom:clamp(24px,3.5vw,36px)}
+.loop ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.loop li{position:relative;background:var(--panel2);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.loop li svg{width:40px;height:40px;margin-bottom:6px}
 .loop li b{font-family:var(--px);font-weight:600;font-size:20px;line-height:1.2}
 .loop li span{font-size:15px;color:var(--muted);line-height:1.45}
-.loop li:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:12px;height:12px;background:var(--acc);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%);z-index:1}
+.loop li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:12px;height:12px;background:var(--acc);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%);z-index:1}
 @media (max-width:860px){.loop ol{grid-template-columns:repeat(2,1fr)}.loop li::after{display:none}}
 @media (max-width:420px){.loop ol{grid-template-columns:1fr}}
 
-/* sections */
-section.s{padding:clamp(64px,10vw,128px) 0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,72px);align-items:center}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-.head{max-width:720px;margin-bottom:clamp(32px,5vw,56px)}
-.head .lead{margin-top:18px}
-.cards{display:flex;flex-direction:column;gap:14px;margin-top:30px}
-.rc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--panel2);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);padding:16px 18px}
-.rc .dot{grid-row:span 2;width:14px;height:14px;margin-top:6px;background:var(--acc);box-shadow:0 0 0 3px rgba(255,207,107,.22)}
+section.s{padding:clamp(56px,7vw,100px) 0}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.head{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+.head .lead{margin-top:16px}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.rc{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:start;background:var(--panel2);border:2px solid var(--line);box-shadow:0 4px 0 var(--edge);padding:14px 16px}
+.rc .dot{grid-row:span 2;width:14px;height:14px;margin-top:5px;background:var(--acc);box-shadow:0 0 0 3px rgba(255,207,107,.22)}
 .rc .dot.dim{background:#5d6288;box-shadow:none}
 .rc .dot.blue{background:var(--sky);box-shadow:0 0 0 3px rgba(168,228,255,.18)}
-.rc b{font-family:var(--px);font-weight:600;font-size:19px;line-height:1.3}
-.rc span{font-size:16px;color:var(--muted);line-height:1.5}
+.rc b{font-family:var(--px);font-weight:600;font-size:18px;line-height:1.3}
+.rc span{font-size:15.5px;color:var(--muted);line-height:1.5}
+
+/* framed houses */
+.frame{position:relative;background:var(--grass);border:3px solid var(--edge);box-shadow:0 7px 0 var(--edge);overflow:hidden;aspect-ratio:4/3}
+.frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);pointer-events:none}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;display:block}
+@media (max-width:700px){.frame.tall{aspect-ratio:4/5}}
+.cap{font-size:15px;color:var(--muted);margin-top:14px;min-height:24px}
+.cap::before{content:"▸ ";color:var(--acc)}
 
 /* how to start */
 .how{background:linear-gradient(180deg,var(--bg) 0%,#171a29 50%,var(--bg) 100%)}
-.steps{display:flex;flex-direction:column;gap:clamp(64px,9vw,112px)}
-.step{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.step:nth-child(even) .stxt{order:2}
-@media (max-width:860px){.step{grid-template-columns:1fr}.step:nth-child(even) .stxt{order:0}}
-.num{display:inline-grid;place-items:center;width:44px;height:44px;font-family:var(--px);font-size:22px;font-weight:600;color:var(--acc-ink);background:var(--acc);border:2px solid #11131d;box-shadow:0 4px 0 var(--acc-sh);margin-bottom:18px}
-.stxt h3{margin-bottom:12px}
-.stxt p{color:var(--muted);font-size:18px}
+.steps{display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)}
+.step{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:900px){.step{grid-template-columns:1fr}}
+.stxt .sh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.num{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;font-family:var(--px);font-size:20px;font-weight:600;color:var(--acc-ink);background:var(--acc);border:2px solid #11131d;box-shadow:0 4px 0 var(--acc-sh)}
+.stxt p{color:var(--muted);font-size:17.5px}
 .stxt p+p{margin-top:12px}
-.kbd{font-family:var(--px);color:var(--ink);background:var(--panel2);border:2px solid var(--line);padding:0 6px;font-size:16px;white-space:nowrap}
+.kbd{font-family:var(--px);color:var(--ink);background:var(--panel2);border:2px solid var(--line);padding:0 6px;font-size:15px;white-space:nowrap}
 
-/* app mocks: same look as the real app */
-.mock{background:var(--bg2);border:3px solid var(--edge);box-shadow:0 8px 0 var(--edge);padding:clamp(18px,3vw,28px);font-family:var(--px);position:relative}
+/* app mocks, same look as the real app */
+.mock{background:var(--bg2);border:3px solid var(--edge);box-shadow:0 7px 0 var(--edge);padding:clamp(18px,2.6vw,26px);font-family:var(--px);position:relative}
 .mock .mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .mock .mstep{font-size:14px;color:var(--acc);letter-spacing:.5px}
-.mock .mq{font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.2;margin:10px 0 8px;max-width:440px}
+.mock .mq{font-size:clamp(21px,2.2vw,26px);font-weight:600;line-height:1.2;margin:8px 0 8px;max-width:460px}
 .mock .mh{font-family:var(--body);font-size:15px;color:var(--muted)}
 .mock canvas.capy{width:108px;height:84px;flex:none}
-.ta{position:relative;margin-top:18px;background:#14161f;border:3px solid var(--acc);min-height:132px;padding:14px 16px 58px;font-size:19px;line-height:1.45}
+.ta{position:relative;margin-top:16px;background:#14161f;border:3px solid var(--acc);min-height:124px;padding:14px 16px 56px;font-size:19px;line-height:1.45}
 .ta .caret{display:inline-block;width:2px;height:1.1em;background:var(--acc);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .mic{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 12px;background:var(--panel2);border:2px solid var(--line);box-shadow:0 3px 0 #11131d}
 .mic i{width:10px;height:10px;border-radius:50%;background:#ff6f6f}
-.mrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+.mrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
 .mrow .skip{font-size:15px;color:var(--muted);text-decoration:underline}
 .fakebtn{font-size:16px;padding:8px 18px;background:var(--acc);color:var(--acc-ink);border:2px solid #11131d;box-shadow:0 4px 0 var(--acc-sh)}
-.pick{margin-top:18px;background:rgba(27,29,43,.92);border:3px solid var(--edge);box-shadow:0 8px 0 var(--edge);padding:12px 14px 14px;font-family:var(--px)}
-.pick .ph{font-size:18px;font-weight:600;margin-bottom:10px}
+.withpick{position:relative}
+.pick{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px 12px;font-family:var(--px)}
+.pick .ph{font-size:16px;font-weight:600;margin-bottom:8px}
 .pick .pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:520px){.pick .pc{grid-template-columns:1fr}}
-.mc{background:var(--panel2);border:2px solid var(--line);padding:9px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mc{background:rgba(38,42,61,.95);border:2px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .mc .r{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .mc .r i{width:8px;height:8px;background:#5d6288}
 .mc .r i.lit{background:var(--acc)}
-.mc .t{font-size:15px;line-height:1.25}
-.mc .tg{display:flex;gap:5px;flex-wrap:wrap}
+.mc .t{font-size:14px;line-height:1.25}
 .mc .tg span{font-size:11px;padding:0 5px;border:2px solid #5d6288;color:#e2dacd}
-.mc .d{align-self:flex-start;font-size:13px;padding:3px 10px;background:var(--acc);color:var(--acc-ink);border:2px solid #11131d;box-shadow:0 2px 0 var(--acc-sh);margin-top:2px}
+@media (max-width:620px){.pick{position:static;margin-top:12px;border-color:var(--edge)}.pick .pc{grid-template-columns:1fr}}
 .sheet .ack{font-size:15px;color:var(--acc)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pills span{font-size:15px;padding:7px 12px;background:var(--panel2);border:2px solid var(--line);box-shadow:0 3px 0 #11131d;transition:background .25s,color .25s,border-color .25s}
 .pills span.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:0 3px 0 var(--acc-sh)}
-.result{margin-top:16px;background:var(--panel2);border:2px solid var(--line);padding:12px 14px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.result{margin-top:14px;background:var(--panel2);border:2px solid var(--line);padding:12px 14px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
 .result.show{opacity:1;transform:none}
 .result .rh{font-size:15px;color:var(--acc);margin-bottom:6px}
 .result ul{margin:0;padding-left:18px;font-family:var(--body);font-size:15px;line-height:1.55;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.ta .caret{animation:none}.result{transition:none}}
 
-/* AI */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media (max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.tiles{grid-template-columns:1fr}}
-.tile{background:var(--panel2);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
-.tile svg{width:36px;height:36px}
-.tile b{font-family:var(--px);font-weight:600;font-size:20px;line-height:1.25}
-.tile span{font-size:16px;color:var(--muted);line-height:1.5}
+.tile{background:var(--panel2);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.tile svg{width:36px;height:36px;margin-bottom:4px}
+.tile b{font-family:var(--px);font-weight:600;font-size:19px;line-height:1.25}
+.tile span{font-size:15.5px;color:var(--muted);line-height:1.5}
 
-/* finale */
-.finale{padding:clamp(64px,10vw,120px) 0 clamp(72px,10vw,128px);background:linear-gradient(180deg,var(--bg) 0%,#16231a 100%)}
-.finale .head{margin:0 auto clamp(30px,4vw,44px);text-align:center}
-.finale .head .lead{margin:16px auto 0}
-.finale .frame{aspect-ratio:16/9}
-@media (max-width:700px){.finale .frame{aspect-ratio:1/1}}
-.finale .ctas{margin-top:clamp(32px,4vw,44px)}
-footer{background:#101810;border-top:2px solid rgba(255,255,255,.05);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
+.finale{min-height:max(620px,92svh)}
+.finale .in{display:flex;flex-direction:column;align-items:center;padding-top:clamp(24px,5vh,56px)}
+.fin-panel{text-align:center;padding:clamp(22px,3vw,34px) clamp(22px,4vw,44px);max-width:640px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fin-panel .lead{margin:0 auto}
+.fin-panel .btn{margin-top:8px}
+footer{background:#101810;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer .logo{font-size:18px;color:var(--ink)}
 footer .logo svg{width:22px;height:22px}
@@ -211,12 +212,12 @@ footer .logo svg{width:22px;height:22px}
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">A cozy planner for brains that hate planners</p>
-        <h1>Build the life you want,<br>one room at a time.</h1>
+  <section class="scene hero" id="hero">
+    <iframe id="heroF" src="app/?show=grow&bx=.46&by=.04&bw=.52&bh=.76" title="A pixel house growing from one room to nine" aria-hidden="true" tabindex="-1"></iframe>
+    <div class="wrap in">
+      <div class="glass hero-panel" id="heroPanel">
+        <p class="eyebrow" style="margin:0">A cozy planner for brains that hate planners</p>
+        <h1>Build the life you want, one room at a time.</h1>
         <p class="lead">Life House turns your life into a little pixel house. Each part of your life is a room. Each small thing you finish turns on a light, opens a treasure chest, and adds something to your home.</p>
         <div class="ctas">
           <a class="btn" href="app/">Start your house</a>
@@ -224,15 +225,11 @@ footer .logo svg{width:22px;height:22px}
         </div>
         <p class="note">Two questions and you're in.</p>
       </div>
-      <figure style="margin:0">
-        <div class="frame hero-f">
-          <div class="badge" aria-hidden="true"><b id="stLabel">Day 1</b><span id="stSub">One small room</span></div>
-          <iframe src="app/?show=grow" title="A pixel house growing from one room to nine" aria-hidden="true" tabindex="-1"></iframe>
-        </div>
-        <div class="timeline" aria-hidden="true">
-          <div class="tick on now"><i></i>Day 1</div><div class="tick"><i></i>Week 1</div><div class="tick"><i></i>Month 1</div><div class="tick"><i></i>Month 3</div><div class="tick"><i></i>Month 6</div>
-        </div>
-      </figure>
+      <div class="spacer" aria-hidden="true"></div>
+      <div class="glass stage" id="stagePanel" aria-hidden="true">
+        <div class="top"><b id="stLabel">Day 1</b><span id="stSub">One small room</span></div>
+        <div class="timeline"><div class="tick on now"><i></i>Day 1</div><div class="tick"><i></i>Week 1</div><div class="tick"><i></i>Month 1</div><div class="tick"><i></i>Month 3</div><div class="tick"><i></i>Month 6</div></div>
+      </div>
     </div>
   </section>
 
@@ -253,11 +250,11 @@ footer .logo svg{width:22px;height:22px}
       <div>
         <p class="eyebrow">The idea</p>
         <h2 id="ideaT">Your life, built like a house.</h2>
-        <p class="lead" style="margin-top:18px">Most planners hand you a list that never ends. Life House gives you a home that grows with you. You start with one small room and a few tiny steps. As you get things done, rooms light up, fill with furniture, and new ones appear.</p>
+        <p class="lead" style="margin-top:16px">Most planners hand you a list that never ends. Life House gives you a home that grows with you: one small room and a few tiny steps at first, then more rooms as you get things done.</p>
         <div class="cards">
-          <div class="rc"><i class="dot blue" aria-hidden="true"></i><b>Every part of your life is a room</b><span>Work, family, running, the guitar you keep meaning to pick up. Each one gets a room of its own.</span></div>
-          <div class="rc"><i class="dot" aria-hidden="true"></i><b>Lights show where your energy went</b><span>Finish something and that room lights up. Leave it for a while and it dims. No red badges, no streak to break. One small task brings the light back.</span></div>
-          <div class="rc"><i class="dot dim" aria-hidden="true"></i><b>Furniture is proof of progress</b><span>Every finished task opens a chest with something for that room. Months later, you can look around and see what you did.</span></div>
+          <div class="rc"><i class="dot blue" aria-hidden="true"></i><b>Every part of your life is a room</b><span>Work, family, running, the guitar you keep meaning to pick up.</span></div>
+          <div class="rc"><i class="dot" aria-hidden="true"></i><b>Lights show where your energy went</b><span>Finish something and that room lights up. Leave it a while and it dims. No red badges, no streak to break.</span></div>
+          <div class="rc"><i class="dot dim" aria-hidden="true"></i><b>Furniture is proof of progress</b><span>Every finished task opens a chest. Months later, you can look around and see what you did.</span></div>
         </div>
       </div>
       <figure style="margin:0">
@@ -278,8 +275,7 @@ footer .logo svg{width:22px;height:22px}
 
         <div class="step">
           <div class="stxt">
-            <div class="num">1</div>
-            <h3>Answer two questions</h3>
+            <div class="sh"><span class="num">1</span><h3>Answer two questions</h3></div>
             <p>Your name, and what has to happen this week. That's the whole setup.</p>
             <p>Type it, or just talk. The AI turns whatever you say into a first room and a few small to-dos.</p>
           </div>
@@ -292,40 +288,35 @@ footer .logo svg{width:22px;height:22px}
 
         <div class="step">
           <div class="stxt">
-            <div class="num">2</div>
-            <h3>Get one room and three choices</h3>
+            <div class="sh"><span class="num">2</span><h3>Get one room and three choices</h3></div>
             <p>Your house starts as a single, dim room. Life House picks three small to-dos to choose from: a quick one, one that's due soon, and one that moves you forward.</p>
-            <p>You pick where to start. The app never shows you the whole pile.</p>
+            <p>You pick where to start. You never see the whole pile.</p>
           </div>
-          <figure style="margin:0">
-            <div class="frame"><iframe src="app/?show=start" loading="lazy" title="One small room lighting up and filling with furniture" aria-hidden="true" tabindex="-1"></iframe></div>
-            <div class="pick" aria-label="Three to-do cards to pick from">
+          <div class="withpick">
+            <div class="frame"><iframe src="app/?show=start&bx=0&by=0&bw=1&bh=.62" loading="lazy" title="One small room lighting up and filling with furniture" aria-hidden="true" tabindex="-1"></iframe></div>
+            <div class="glass pick" aria-label="Three to-do cards to pick from">
               <div class="ph">Pick one to start</div>
               <div class="pc">
-                <div class="mc"><div class="r"><i class="lit"></i>Money</div><div class="t">Pay rent</div><div class="tg"><span>10 min or less</span><span>due tomorrow</span></div><span class="d">Done</span></div>
-                <div class="mc"><div class="r"><i></i>MBA</div><div class="t">Finish the problem set</div><div class="tg"><span>due Fri</span></div><span class="d">Done</span></div>
-                <div class="mc"><div class="r"><i></i>Recruiting</div><div class="t">Reply to Sarah about coffee</div><div class="tg"><span>10 min or less</span></div><span class="d">Done</span></div>
+                <div class="mc"><div class="r"><i class="lit"></i>Money</div><div class="t">Pay rent</div><div class="tg"><span>due tomorrow</span></div></div>
+                <div class="mc"><div class="r"><i></i>MBA</div><div class="t">Finish the problem set</div><div class="tg"><span>due Fri</span></div></div>
+                <div class="mc"><div class="r"><i></i>Recruiting</div><div class="t">Reply to Sarah</div><div class="tg"><span>10 min or less</span></div></div>
               </div>
             </div>
-          </figure>
+          </div>
         </div>
 
         <div class="step">
           <div class="stxt">
-            <div class="num">3</div>
-            <h3>Finish things, open chests</h3>
+            <div class="sh"><span class="num">3</span><h3>Finish things, open chests</h3></div>
             <p>Every to-do you finish opens a treasure chest. Inside: furniture for that room, from common to epic. Doing stuff earns you something you can see.</p>
             <p>Stuck on a big one? Tap <span class="kbd">Break it down</span> and get steps that take minutes. Every step gets its own chest.</p>
           </div>
-          <figure style="margin:0">
-            <div class="frame tall"><iframe src="app/?show=chest" loading="lazy" title="A treasure chest opening and its furniture dropping into the room" aria-hidden="true" tabindex="-1"></iframe></div>
-          </figure>
+          <div class="frame tall"><iframe src="app/?show=chest" loading="lazy" title="A treasure chest opening and its furniture dropping into the room" aria-hidden="true" tabindex="-1"></iframe></div>
         </div>
 
         <div class="step">
           <div class="stxt">
-            <div class="num">4</div>
-            <h3>Grow into the life you want</h3>
+            <div class="sh"><span class="num">4</span><h3>Grow into the life you want</h3></div>
             <p>Once you have some momentum, Life House asks one gentle question at a time. Where do you want to be in a year? A hobby you miss? How are you sleeping?</p>
             <p>Your answer becomes a new room with easy first steps, aimed at where you want to go.</p>
           </div>
@@ -358,15 +349,15 @@ footer .logo svg{width:22px;height:22px}
     </div>
   </section>
 
-  <section class="finale" aria-labelledby="finT">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Six months from now</p>
+  <section class="scene finale" id="finale" aria-labelledby="finT">
+    <iframe id="finF" src="app/?show=full&bx=.04&by=.36&bw=.92&bh=.6" loading="lazy" title="A finished pixel house with nine lit, furnished rooms" aria-hidden="true" tabindex="-1"></iframe>
+    <div class="wrap in">
+      <div class="glass fin-panel" id="finPanel">
+        <p class="eyebrow" style="margin:0">Six months from now</p>
         <h2 id="finT">Every room lit. Every chair earned.</h2>
         <p class="lead">It starts with one small room and one small thing.</p>
+        <a class="btn" href="app/">Lay the first brick</a>
       </div>
-      <div class="frame"><iframe src="app/?show=full" loading="lazy" title="A finished pixel house with nine lit, furnished rooms" aria-hidden="true" tabindex="-1"></iframe></div>
-      <div class="ctas"><a class="btn" href="app/">Lay the first brick</a></div>
     </div>
   </section>
 </main>
@@ -381,21 +372,35 @@ footer .logo svg{width:22px;height:22px}
 <script>
 (()=>{
 const STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const frames=[...document.querySelectorAll('iframe')],vis=new Map();
+const post=(f,m)=>{try{f.contentWindow.postMessage(m,location.origin)}catch(_){}};
 
 /* play only the houses you can see */
-const frames=[...document.querySelectorAll('.frame iframe')],vis=new Map();
-const send=(f,on)=>{try{f.contentWindow.postMessage({lh:on?'play':'pause'},location.origin)}catch(_){}};
-const io=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;vis.set(e.target,on);send(e.target,on)}),{threshold:.12});
-frames.forEach(f=>{io.observe(f);f.addEventListener('load',()=>send(f,vis.get(f)!==false))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{vis.set(e.target,e.isIntersecting);post(e.target,{lh:e.isIntersecting?'play':'pause'})}),{threshold:.08});
+frames.forEach(f=>{io.observe(f);f.addEventListener('load',()=>{post(f,{lh:vis.get(f)===false?'pause':'play'});place()})});
 
-/* the houses report what they're showing */
+/* tell the full-bleed houses where the free space is, so text never covers them */
+function boxFor(sec,r){const h=sec.getBoundingClientRect();
+  const x0=Math.max(r.x0,h.left),x1=Math.min(r.x1,h.right),y0=Math.max(r.y0,h.top),y1=Math.min(r.y1,h.bottom);
+  return{lh:'box',x:(x0-h.left)/h.width,y:(y0-h.top)/h.height,w:Math.max(.1,(x1-x0)/h.width),h:Math.max(.1,(y1-y0)/h.height)}}
+function place(){
+  const hero=document.getElementById('hero'),hp=document.getElementById('heroPanel').getBoundingClientRect(),st=document.getElementById('stagePanel').getBoundingClientRect(),h=hero.getBoundingClientRect();
+  const side=hp.right<h.left+h.width*.62;
+  post(document.getElementById('heroF'),boxFor(hero,side?{x0:hp.right+24,x1:h.right-24,y0:h.top+20,y1:st.top-10}:{x0:h.left+8,x1:h.right-8,y0:hp.bottom+10,y1:st.top-10}));
+  const fin=document.getElementById('finale'),fp=document.getElementById('finPanel').getBoundingClientRect(),fh=fin.getBoundingClientRect();
+  post(document.getElementById('finF'),boxFor(fin,{x0:fh.left+16,x1:fh.right-16,y0:fp.bottom+12,y1:fh.bottom-16}));
+}
+let rq=0;addEventListener('resize',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(place)});
+document.fonts&&document.fonts.ready.then(place);
+
+/* the hero house reports its stage */
 const ticks=[...document.querySelectorAll('.tick')];
 addEventListener('message',e=>{
   if(e.origin!==location.origin||!e.data||e.data.lh!=='stage')return;
   const f=frames.find(x=>x.contentWindow===e.source);if(!f)return;const d=e.data;
   if(d.label){document.getElementById('stLabel').textContent=d.label;document.getElementById('stSub').textContent=d.sub||'';
     ticks.forEach((t,i)=>{t.classList.toggle('on',i<=d.i);t.classList.toggle('now',i===d.i)})}
-  if(d.caption){const cap=f.closest('figure')&&f.closest('figure').querySelector('[data-cap]');if(cap)cap.textContent=d.caption}
+  if(d.caption){const fig=f.closest('figure'),cap=fig&&fig.querySelector('[data-cap]');if(cap)cap.textContent=d.caption}
 });
 
 /* the setup capybara, same pixels as in the app */

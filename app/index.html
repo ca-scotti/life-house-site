@@ -302,11 +302,16 @@ if(SHOW)document.documentElement.classList.add('show');
 let COLS=2,ROWS=2,HSX=180,HSY=180,GRID=[];
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let CW,CH,OX,OY,IMG,D,N,cR,cG,cB,pX,pY,pZ,dep,nrm,emi,edge,oid,rid,outd;
+/* showcase: the page embedding us says which part of the frame the house should fill (fractions of the frame) */
+let SHOW_BOX=(()=>{const q=new URLSearchParams(location.search),f=(k,d)=>{const v=parseFloat(q.get(k));return isFinite(v)?Math.min(1,Math.max(0,v)):d};return{x:f('bx',0),y:f('by',0),w:f('bw',1),h:f('bh',1)}})();
 function setup(){
-  const vw=innerWidth||800,vh=innerHeight||600,res=SHOW?0:Math.min(230,vh*.38),vhe=vh-res;
-  const span=Math.max(HSX+HSY,360),sc=Math.max(SHOW?.5:1.2,Math.min(vw/(span+(SHOW?40:80)),vhe/(span/2+(SHOW?110:150))));
-  if(SHOW)cv.style.imageRendering=sc<1?'auto':'';
-  CW=Math.max(1,Math.ceil(vw/sc));CH=Math.max(1,Math.ceil(vh/sc));OX=Math.round(CW/2-(HSX-HSY)/2);OY=Math.round(vhe/sc/2-((HSX+HSY)/2-47)/2);
+  const vw=innerWidth||800,vh=innerHeight||600;let sc;
+  if(SHOW){const B=SHOW_BOX,bw=Math.max(80,vw*B.w),bh=Math.max(80,vh*B.h),span=Math.max(HSX+HSY,240);
+    sc=Math.max(.5,Math.min(bw/(span+30),bh/(span/2+100)));cv.style.imageRendering=sc<1?'auto':'';
+    CW=Math.max(1,Math.ceil(vw/sc));CH=Math.max(1,Math.ceil(vh/sc));
+    OX=Math.round(vw*(B.x+B.w/2)/sc-(HSX-HSY)/2);OY=Math.round(vh*(B.y+B.h/2)/sc-((HSX+HSY)/2-47)/2)}
+  else{const res=Math.min(230,vh*.38),vhe=vh-res,span=Math.max(HSX+HSY,360);sc=Math.max(1.2,Math.min(vw/(span+80),vhe/(span/2+150)));
+    CW=Math.max(1,Math.ceil(vw/sc));CH=Math.max(1,Math.ceil(vh/sc));OX=Math.round(CW/2-(HSX-HSY)/2);OY=Math.round(vhe/sc/2-((HSX+HSY)/2-47)/2)}
   cv.width=CW;cv.height=CH;IMG=ctx.createImageData(CW,CH);D=IMG.data;N=CW*CH;
   cR=new Float32Array(N);cG=new Float32Array(N);cB=new Float32Array(N);pX=new Float32Array(N);pY=new Float32Array(N);pZ=new Float32Array(N);dep=new Float32Array(N);
   nrm=new Uint8Array(N);emi=new Uint8Array(N);edge=new Uint8Array(N);oid=new Int16Array(N);rid=new Int8Array(N);outd=new Uint8Array(N);
@@ -565,35 +570,71 @@ function buildShell(){const S=[];
 
 let sel=-1,parts=[];
 function proj(X,Y,Z){return[OX+X-Y,OY+(X+Y)/2-Z]}
-function burst(sx,sy,n,big){for(let k=0;k<n;k++)parts.push({x:sx+(Math.random()-.5)*8,y:sy+(Math.random()-.5)*6,vx:(Math.random()-.5)*(big?2.2:1.2),vy:-Math.random()*(big?2.2:1.3)-.4,l:28+Math.random()*24,c:['#ffd35c','#ffffff','#ffb3c7','#a8e4ff'][k%4]})}
+function burst(sx,sy,n,big){if(SHOW)n=Math.ceil(n*.4);for(let k=0;k<n;k++)parts.push({x:sx+(Math.random()-.5)*8,y:sy+(Math.random()-.5)*6,vx:(Math.random()-.5)*(big?2.2:1.2),vy:-Math.random()*(big?2.2:1.3)-.4,l:28+Math.random()*24,c:['#ffd35c','#ffffff','#ffb3c7','#a8e4ff'][k%4]})}
 function addShadow(b){const s0=b.cast?.22:.26;for(let yy=Math.floor(b.y-1);yy<=Math.ceil(b.y+b.d+1);yy++)for(let xx=Math.floor(b.x);xx<=Math.ceil(b.x+b.w+2.5);xx++){const gx=xx+SO,gy=yy+SO;if(gx<0||gy<0||gx>=SG||gy>=SG)continue;const core=xx>=b.x+1&&xx<=b.x+b.w+1.5&&yy>=b.y&&yy<=b.y+b.d;const s=core?s0:s0/2;const q=gy*SG+gx;if(shadow[q]<s)shadow[q]=s}}
 
-function render(now){
-  dep.fill(-1e9);oid.fill(-1);edge.fill(0);shadow.fill(0);
-  let id=0;
-  for(const b of SHELL){raster(b,b.out?900+(id%40):id,0);id++;if(b.cast)addShadow(b)}
+/* Geometry (rasterized boxes, edges, garden colors) only changes when furniture moves or the layout
+   changes, so it is cached; every frame only relights the pixels inside rooms. */
+let G_IMG=null,G_SHELL=null,G_OWN=-1,G_ANIM=true,G_LS=[],HIDX=new Int32Array(0),BASE=null,SNAP=null;
+function edgesIn(x0,y0,x1,y1){
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*CW+x;edge[i]=0;if(oid[i]<0){rid[i]=-1;continue}
+    rid[i]=outd[i]?-1:roomAt(pX[i],pY[i]);
+    for(let q=0;q<4;q++){const n=q===0?(x>0?i-1:-1):q===1?(x<CW-1?i+1:-1):q===2?i-CW:i+CW;if(n<0||n>=N)continue;
+      if(oid[n]<0){edge[i]=2;break}if(oid[n]!==oid[i]&&dep[n]<dep[i]-2.5){edge[i]=1;break}if(dep[n]<dep[i]-7){edge[i]=1;break}}}
+}
+function baseIn(x0,y0,x1,y1,idx){
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*CW+x,o=i*4;BASE[o+3]=255;
+    if(oid[i]<0){BASE[o]=22;BASE[o+1]=24;BASE[o+2]=38;continue}
+    if(rid[i]>=0){if(idx)idx.push(i);continue}
+    const n=nrm[i],sh=n===0?1:n===1?.86:.72;let r_=cR[i]*sh,g_=cG[i]*sh,b_=cB[i]*sh;
+    const dth=BAY[(x&3)+((y&3)<<2)]/16,X=pX[i],Y=pY[i],Z=pZ[i];
+    let sh2=0;if(n===0&&Z<1.5){const gx=(X+SO)|0,gy=(Y+SO)|0;if(gx>=0&&gy>=0&&gx<SG&&gy<SG)sh2=shadow[gy*SG+gx]}
+    const k=(1-sh2)*(n===0?1.04:1);let lr=Math.floor(k*1.02*7+dth)/7,lg=Math.floor(k*.99*7+dth)/7,lb=Math.floor(k*.92*7+dth)/7;
+    if(emi[i]){lr=lg=lb=1}r_*=lr;g_*=lg;b_*=lb;
+    if(edge[i]===1){r_*=.66;g_*=.64;b_*=.7}else if(edge[i]===2){r_*=.8;g_*=.8;b_*=.85}
+    BASE[o]=r_;BASE[o+1]=g_;BASE[o+2]=b_}
+}
+/* screen area the rooms and their furniture (even mid-drop) can touch */
+function houseBox(){return[Math.max(0,Math.floor(OX-HSY-4)),Math.max(0,Math.floor(OY-124)),Math.min(CW,Math.ceil(OX+HSX+4)),Math.min(CH,Math.ceil(OY+(HSX+HSY)/2+8))]}
+const SNAP_KEYS=['dep','oid','cR','cG','cB','pX','pY','pZ','nrm','emi','outd','edge','rid'];
+function snapGet(k){return k==='dep'?dep:k==='oid'?oid:k==='cR'?cR:k==='cG'?cG:k==='cB'?cB:k==='pX'?pX:k==='pY'?pY:k==='pZ'?pZ:k==='nrm'?nrm:k==='emi'?emi:k==='outd'?outd:k==='edge'?edge:rid}
+function geometry(now){
+  if(!BASE||BASE.length!==N*4)BASE=new Uint8ClampedArray(N*4);
+  /* the garden and the house shell never change for a layout: draw them once and keep a copy */
+  if(!SNAP||SNAP.img!==IMG||SNAP.shell!==SHELL){
+    dep.fill(-1e9);oid.fill(-1);edge.fill(0);shadow.fill(0);
+    let id=0;for(const b of SHELL){raster(b,b.out?900+(id%40):id,0);id++;if(b.cast)addShadow(b)}
+    edgesIn(0,0,CW,CH);baseIn(0,0,CW,CH,null);
+    SNAP={img:IMG,shell:SHELL,a:SNAP_KEYS.map(k=>snapGet(k).slice()),shadow:shadow.slice(),base:BASE.slice()}}
+  const [x0,y0,x1,y1]=houseBox(),r0=y0*CW,r1=y1*CW;
+  SNAP_KEYS.forEach((k,j)=>snapGet(k).set(SNAP.a[j].subarray(r0,r1),r0));shadow.set(SNAP.shadow);BASE.set(SNAP.base.subarray(r0*4,r1*4),r0*4);
   const Ls=rooms.map(()=>[]);
   rooms.forEach((r,ri)=>{for(let k=0;k<r.items.length;k++){const it=r.items[k];if(!it.own||(it.t0&&now<it.t0))continue;let dz=0;
     if(it.t0){const p=(now-it.t0)/650;if(p<1)dz=34*(1-p)*(1-p);else if(!it.landed){it.landed=1;const b0=it.boxes[0];const[sx,sy]=proj(b0.x+b0.w/2,b0.y+b0.d/2,b0.z+b0.h);burst(sx,sy,22,true)}}
     const gid=2000+ri*200+k*20;
     it.boxes.forEach((b,j)=>{raster(b,b.flat?gid:gid+1+(j%3),dz);if(!b.flat&&!b.emit&&b.z<26&&dz===0)addShadow(b)});
     it.L.forEach(l=>Ls[ri].push(l))}});
-  for(let i=0;i<N;i++){if(oid[i]<0)continue;const px=i%CW;
-    rid[i]=outd[i]?-1:roomAt(pX[i],pY[i]);
-    const nb=[px>0?i-1:-1,px<CW-1?i+1:-1,i-CW,i+CW];
-    for(const n of nb){if(n<0||n>=N)continue;if(oid[n]<0){edge[i]=2;break}if(oid[n]!==oid[i]&&dep[n]<dep[i]-2.5){edge[i]=1;break}if(dep[n]<dep[i]-7){edge[i]=1;break}}}
+  G_LS=Ls;
+  edgesIn(x0,y0,x1,y1);
+  const idx=[];baseIn(x0,y0,x1,y1,idx);
+  HIDX=Int32Array.from(idx);
+}
+function render(now){
+  let anim=false,owned=0;
+  for(const r of rooms)for(const it of r.items)if(it.own){owned++;if(it.t0&&(now<it.t0+650||!it.landed))anim=true}
+  if(anim||G_ANIM||G_IMG!==IMG||G_SHELL!==SHELL||G_OWN!==owned)geometry(now);
+  G_ANIM=anim;G_IMG=IMG;G_SHELL=SHELL;G_OWN=owned;
+  const Ls=G_LS;
   const RL=rooms.map((r,ri)=>{const W_=r.dw;return{W:W_,amb:[.3+.5*W_,.31+.45*W_,.5+.22*W_],sun:[.9*W_+.15*(1-W_),.72*W_+.2*(1-W_),.45*W_+.38*(1-W_)],
-    L:Ls[ri].map(l=>({x:l.x,y:l.y,z:l.z,r:l.r,r2:l.r*l.r,c:l.c,i:l.i*(.08+.92*W_)*(l.tw!==undefined?(.75+.25*Math.sin(now/260+l.tw*1.7)):1)}))}});
+    L:(Ls[ri]||[]).map(l=>({x:l.x,y:l.y,z:l.z,r:l.r,r2:l.r*l.r,c:l.c,i:l.i*(.08+.92*W_)*(l.tw!==undefined?(.75+.25*Math.sin(now/260+l.tw*1.7)):1)}))}});
   const blink=Math.floor(now/400)%2;
-  for(let i=0;i<N;i++){const o=i*4;
-    if(oid[i]<0){D[o]=22;D[o+1]=24;D[o+2]=38;D[o+3]=255;continue}
+  D.set(BASE);
+  for(let q=0;q<HIDX.length;q++){const i=HIDX[q],o=i*4;
     const n=nrm[i],sh=n===0?1:n===1?.86:.72;let r_=cR[i]*sh,g_=cG[i]*sh,b_=cB[i]*sh;
     const px=i%CW,py=(i/CW)|0,dth=BAY[(px&3)+((py&3)<<2)]/16,ri=rid[i];
     const X=pX[i],Y=pY[i],Z=pZ[i];
     let sh2=0;if(n===0&&Z<1.5){const gx=(X+SO)|0,gy=(Y+SO)|0;if(gx>=0&&gy>=0&&gx<SG&&gy<SG)sh2=shadow[gy*SG+gx]}
-    if(ri<0){const k=(1-sh2)*(n===0?1.04:1);let lr=Math.floor(k*1.02*7+dth)/7,lg=Math.floor(k*.99*7+dth)/7,lb=Math.floor(k*.92*7+dth)/7;
-      if(emi[i]){lr=lg=lb=1}r_*=lr;g_*=lg;b_*=lb}
-    else{const R=RL[ri];
+    {const R=RL[ri];
       if(emi[i]===1){const k=.3+.7*R.W;r_=cR[i]*k;g_=cG[i]*k;b_=cB[i]*k}
       else if(emi[i]===2){r_=cR[i]*(.2+.8*R.W);g_=cG[i]*(.26+.74*R.W);b_=cB[i]*(.55+.45*R.W)}
       else{
@@ -642,7 +683,7 @@ function drawCapy(){
 }
 
 let last=0;
-function loop(now){requestAnimationFrame(loop);if(PAUSED||now-last<45)return;last=now;rooms.forEach(r=>r.dw+=(r.w-r.dw)*.1);render(now)}
+function loop(now){requestAnimationFrame(loop);if(PAUSED||now-last<(SHOW?66:45))return;last=now;rooms.forEach(r=>r.dw+=(r.w-r.dw)*.1);render(now)}
 const DEMO_TODOS={
   Work:['Reply to the client email about the deck','Finish slides 4 to 7','Book a 1:1 with your manager','Clear out the downloads folder'],
   Family:['Call mom on Sunday','Buy a birthday gift for dad','Plan a dinner with your siblings'],
@@ -1297,7 +1338,8 @@ const SHOWS={
   },
 };
 function startShow(m){(SHOWS[m]||SHOWS.full)()}
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.lh==='pause')PAUSED=true;else if(e.data.lh==='play')PAUSED=false});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;if(e.data.lh==='pause')PAUSED=true;else if(e.data.lh==='play')PAUSED=false;
+  else if(e.data.lh==='box'){const n=v=>Math.min(1,Math.max(0,+v||0));SHOW_BOX={x:n(e.data.x),y:n(e.data.y),w:n(e.data.w)||1,h:n(e.data.h)||1};setup()}});
 if(SHOW)startShow(SHOW);else{startDemo();openSetup()}
 requestAnimationFrame(loop);
 </script>
